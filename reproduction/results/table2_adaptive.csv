@@ -1,0 +1,3 @@
+split,shift,groups,draws_per_group,seed,first_fold,power_pct,se_pp,paper_pct,paper_se_pp
+nearest,0.15,64,256,20261225,69,79.08935547,0.308321768,75.885,0.336
+reach,0.15,64,256,20261225,133,76.76391602,0.2844474445,75.885,0.336

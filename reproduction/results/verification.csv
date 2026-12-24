@@ -1,0 +1,24 @@
+statistic,computed,paper,criterion,match
+vertices,4039,4039,0,True
+nominations,3018,3018,0,True
+maximum received,138,138,0,True
+blocks,1045,1045,0,True
+largest block,206,206,0,True
+degree Q,81964,81964,0,True
+Law cutoff,7573,7573,0,True
+Q lower bound,81549.48056,81549.47,above,True
+Q upper bound,81549.48862,81549.56,below,True
+Law length,0.1874969052,0.1875,5e-05,True
+Law power 0.0,4.997898439,4.998,0.0005,True
+Law power 0.1,54.80260361,54.803,0.0005,True
+Law power 0.15,87.0385788,87.039,0.0005,True
+Law power 0.2,98.83068503,98.831,0.0005,True
+Law power 0.225,99.90480038,99.905,0.0005,True
+Law power 0.25,99.99898487,99.999,0.0005,True
+Optimal length,0.3840864845,0.3841,5e-05,True
+Optimal power 0.0,2.848601569e-08,<.001,below,True
+Optimal power 0.1,2.735196059,2.735,0.0005,True
+Optimal power 0.15,20.02879906,20.029,0.0005,True
+Optimal power 0.2,56.11961948,56.12,0.0005,True
+Optimal power 0.225,74.49473192,74.495,0.0005,True
+Optimal power 0.25,87.7812549,87.781,0.0005,True
