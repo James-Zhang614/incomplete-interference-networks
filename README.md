@@ -14,4 +14,4 @@ How precisely can an experiment identify an average effect when some participant
 
 [Run the experiments](reproduction/) · [Power comparisons](reproduction/results/power.svg) · [Results](reproduction/results/) · [Checks](reproduction/results/verification.csv)
 
-This AI-assisted reconstruction includes network preparation, exact sign counts, randomized audits, deletion experiments and an adaptive power sensitivity analysis. At an effect of 0.15 the exact benchmarks reproduce 20.029% and 87.039% power. The adaptive estimates are 79.089% and 76.764% under two block splits, compared with 75.885% in Table 2. The [reproduction guide](reproduction/README.md) documents this discrepancy and the remaining gaps.
+The reproduction code and documentation in this section were prepared with AI assistance. It covers network preparation, exact sign counts, randomized audits, deletion experiments and an adaptive power sensitivity analysis. At an effect of 0.15 the exact benchmarks reproduce the manuscript's 20.029% and 87.039% power. The [reproduction guide](reproduction/README.md) documents the adaptive-power comparison with Table 2 and the remaining gaps.
