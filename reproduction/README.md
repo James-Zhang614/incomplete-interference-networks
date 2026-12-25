@@ -1,24 +1,26 @@
-# Reproducing selected network and audit experiments
+# Reproducing the network and audit experiments
 
-[Manuscript](../manuscript.pdf) · [Supplement](../supplement.pdf) · [Results](results/) · [Deterministic comparisons](results/verification.csv)
+[Manuscript](../manuscript.pdf) · [Supplement](../supplement.pdf) · [Replication guide](../replication-code/README.md) · [Download the replication package](../replication-code.zip)
 
-The original experiment archive was unavailable. This AI-assisted implementation reconstructs selected calculations from the revised paper and supplement. The strongest agreement is for the exact power benchmarks. The adaptive result is sensitive to the construction of training folds.
+## Current manuscript
 
-## What changed when the calculation was repeated?
+Use the [paper's code](../replication-code/) for the revised results. The [group estimates](../replication-code/out/main_power.csv), [Table 2](../replication-code/out/table2.csv) and [Table S15 sensitivity analysis](../replication-code/out/split_seeds.csv) are available without downloading data. To rebuild the tables from the repository root, run `cd replication-code` followed by `python make_tables.py`.
 
-At an absolute effect of 0.15 with complete nominations, the optimized range method has power 20.029% and the known-law method has power 87.039%, both matching Table 2. The adaptive method gives the following estimates on matched assignments.
+## Earlier reconstruction
 
-| Fold construction | First fold | Power | Monte Carlo SE in percentage points |
+This directory preserves the AI-assisted reconstruction made before the revised replication package was available. [Results](results/) and [deterministic comparisons](results/verification.csv) refer to that implementation. The two implementations agree on the exact power benchmarks, 20.029% for the optimised range procedure and 87.039% for the known-law procedure, at an absolute effect of 0.15 with complete nominations.
+
+| Procedure at an absolute effect of 0.15 | First fold | Power | Monte Carlo SE in percentage points |
 |---|---:|---:|---:|
-| Manuscript, Table 2 | Unspecified size | 75.885% | 0.336 |
-| Closest cumulative block boundary to 2% | 69 | 79.089% | 0.308 |
-| First cumulative block boundary at or above 2% | 133 | 76.764% | 0.284 |
+| Manuscript, Table 2 | 133 | 75.885% | 0.336 |
+| Reconstruction, closest block boundary | 69 | 79.089% | 0.308 |
+| Reconstruction, first boundary at or above 2% | 133 | 76.764% | 0.284 |
 
-Both implementations use the block order from seed 11 and keep each connected component intact. In this ordering, the cumulative row count jumps from 69 to 133 around the target of 80.78. Changing the rounding convention changes the estimate by 2.33 percentage points. Neither estimate exactly reproduces the original. The larger discrepancy exceeds what the reported Monte Carlo errors alone would suggest. The original fold membership, assignment stream and numerical grids would be needed to identify the remaining difference. No parameters were fitted to the published powers.
+With the block order from seed 11, the cumulative row count jumps from 69 to 133 around the target of 80.78. The paper cuts at the first boundary at or above each cumulative target. It draws assignments with seed `[8101, group]` and uses the grids in [settings.json](../replication-code/design/settings.json). The reconstruction uses seed 20261225 and different grids. The [comparison script](../replication-code/compare_reconstruction.py) crosses the three choices. Its [group-level results](../replication-code/out/reconstruction.csv) account for the differences in the table.
 
 ![Power curves and adaptive fold sensitivity](results/power.svg)
 
-## Run from the repository root
+## Run the earlier reconstruction from the repository root
 
 Tested with Python 3.12 on Linux. The exact distribution uses GMP through gmpy2.
 
